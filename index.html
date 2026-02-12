@@ -798,4 +798,660 @@
                 
                 <div class="workout-day" style="border-left-color:#48bb78;">
                     <div style="font-weight:bold; margin-bottom:10px;">🦵 День 3: Ноги + Пресс</div>
-                   
+                    <div class="exercise-item"><input type="checkbox"> Приседания со штангой - 4x10</div>
+                    <div class="exercise-item"><input type="checkbox"> Жим ногами - 4x12</div>
+                    <div class="exercise-item"><input type="checkbox"> Разгибание ног - 3x15</div>
+                    <div class="exercise-item"><input type="checkbox"> Подъем на носки - 4x20</div>
+                    <div class="exercise-item"><input type="checkbox"> Скручивания - 3x20</div>
+                </div>
+                
+                <div class="workout-day" style="border-left-color:#ecc94b;">
+                    <div style="font-weight:bold; margin-bottom:10px;">🎯 День 4: Плечи + Трапеции</div>
+                    <div class="exercise-item"><input type="checkbox"> Жим гантелей сидя - 4x10</div>
+                    <div class="exercise-item"><input type="checkbox"> Тяга штанги к подбородку - 4x12</div>
+                    <div class="exercise-item"><input type="checkbox"> Махи гантелями в стороны - 3x15</div>
+                    <div class="exercise-item"><input type="checkbox"> Разведение в наклоне - 3x15</div>
+                    <div class="exercise-item"><input type="checkbox"> Шраги с гантелями - 4x15</div>
+                </div>
+            `;
+        }
+
+        function showWeightliftingPlan() {
+            const container = document.getElementById('workoutPlanContainer');
+            container.innerHTML = `
+                <h3 style="color:#2c5282; margin-bottom:20px;">🏋️ Программа тяжелоатлета - 3 дня в неделю</h3>
+                
+                <div class="workout-day" style="border-left-color:#f56565;">
+                    <div style="font-weight:bold; margin-bottom:10px;">🥇 День 1: Рывок + Тяга</div>
+                    <div class="exercise-item"><input type="checkbox"> Рывок штанги - 5x3</div>
+                    <div class="exercise-item"><input type="checkbox"> Тяга рывковая - 5x3</div>
+                    <div class="exercise-item"><input type="checkbox"> Приседания со штангой - 4x5</div>
+                    <div class="exercise-item"><input type="checkbox"> Жим стоя - 4x6</div>
+                    <div class="exercise-item"><input type="checkbox"> Гиперэкстензия - 3x12</div>
+                </div>
+                
+                <div class="workout-day" style="border-left-color:#4299e1;">
+                    <div style="font-weight:bold; margin-bottom:10px;">🏋️ День 2: Толчок + Присед</div>
+                    <div class="exercise-item"><input type="checkbox"> Толчок штанги - 5x3</div>
+                    <div class="exercise-item"><input type="checkbox"> Тяга толчковая - 5x3</div>
+                    <div class="exercise-item"><input type="checkbox"> Фронтальные приседания - 4x5</div>
+                    <div class="exercise-item"><input type="checkbox"> Жим лежа - 4x6</div>
+                    <div class="exercise-item"><input type="checkbox"> Тяга штанги в наклоне - 3x8</div>
+                </div>
+                
+                <div class="workout-day" style="border-left-color:#48bb78;">
+                    <div style="font-weight:bold; margin-bottom:10px;">⚡ День 3: Спецработа</div>
+                    <div class="exercise-item"><input type="checkbox"> Рывок с виса - 4x3</div>
+                    <div class="exercise-item"><input type="checkbox"> Толчок с виса - 4x3</div>
+                    <div class="exercise-item"><input type="checkbox"> Приседания 70% - 4x5</div>
+                    <div class="exercise-item"><input type="checkbox"> Тяга с плинтов - 4x3</div>
+                    <div class="exercise-item"><input type="checkbox"> Пресс/Разгибатели - 3x15</div>
+                </div>
+            `;
+        }
+
+        // ============ НОВАЯ ПРОГРАММА: КАРДИО/СУШКА ============
+        function showCardioPlan() {
+            const container = document.getElementById('workoutPlanContainer');
+            container.innerHTML = `
+                <h3 style="color:#dd6b20; margin-bottom:20px;">🔥 Программа кардио и сушки</h3>
+                
+                <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                    <button id="cardioCutting" class="workout-nav-btn" 
+                            style="flex:1; padding:16px; background:#ed8936; color:white; border:none; border-radius:16px; font-weight:bold; cursor:pointer;">
+                        🏆 Сушка после массонабора
+                    </button>
+                    <button id="cardioWeightLoss" class="workout-nav-btn" 
+                            style="flex:1; padding:16px; background:#48bb78; color:white; border:none; border-radius:16px; font-weight:bold; cursor:pointer;">
+                        ⚡ Похудение
+                    </button>
+                </div>
+                
+                <div id="cardioPlanContainer">
+                    ${showCuttingProgram()}
+                </div>
+            `;
+            
+            document.getElementById('cardioCutting').onclick = function() {
+                document.getElementById('cardioPlanContainer').innerHTML = showCuttingProgram();
+            };
+            
+            document.getElementById('cardioWeightLoss').onclick = function() {
+                document.getElementById('cardioPlanContainer').innerHTML = showWeightLossProgram();
+            };
+        }
+
+        function showCuttingProgram() {
+            return `
+                <div style="background: linear-gradient(135deg, #ed893620, #dd6b2020); border-radius: 24px; padding: 25px; margin-bottom: 20px;">
+                    <h4 style="color: #dd6b20; margin-bottom: 15px; font-size: 22px;">🏆 СУШКА ПОСЛЕ МАССОНАБОРА</h4>
+                    <p style="margin-bottom: 20px;">Сохраняем мышцы, сжигаем жир, рисуем рельеф</p>
+                    
+                    <div class="workout-day" style="border-left-color: #ed8936; background: rgba(237,137,54,0.05);">
+                        <div style="font-weight:bold; margin-bottom:10px;">🔥 Утро: Кардио натощак</div>
+                        <div class="exercise-item"><input type="checkbox"> Интервальное кардио - 30 мин (1 мин быстрый темп / 2 мин спокойный)</div>
+                        <div class="exercise-item"><input type="checkbox"> LISS кардио - 20 мин (пульс 120-130)</div>
+                    </div>
+                    
+                    <div class="workout-day" style="border-left-color: #ed8936;">
+                        <div style="font-weight:bold; margin-bottom:10px;">💪 Силовая: Фулл-бади, пампинг</div>
+                        <div class="exercise-item"><input type="checkbox"> Жим гантелей - 4x15 (легкий вес)</div>
+                        <div class="exercise-item"><input type="checkbox"> Тяга верхнего блока - 4x15</div>
+                        <div class="exercise-item"><input type="checkbox"> Приседания с весом тела - 3x20</div>
+                        <div class="exercise-item"><input type="checkbox"> Жим ногами - 4x15</div>
+                        <div class="exercise-item"><input type="checkbox"> Подъем на бицепс - 3x15</div>
+                        <div class="exercise-item"><input type="checkbox"> Французский жим - 3x15</div>
+                    </div>
+                    
+                    <div class="workout-day" style="border-left-color: #ed8936;">
+                        <div style="font-weight:bold; margin-bottom:10px;">🌙 Вечер: Добивка</div>
+                        <div class="exercise-item"><input type="checkbox"> Пресс - 4 подхода по 25</div>
+                        <div class="exercise-item"><input type="checkbox"> Планка - 3 подхода по 1 мин</div>
+                        <div class="exercise-item"><input type="checkbox"> Вакуум - 3 подхода по 30 сек</div>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #4299e120, #3182ce20); border-radius: 24px; padding: 25px;">
+                    <h4 style="color: #3182ce; margin-bottom: 15px;">🥗 ПИТАНИЕ НА СУШКЕ</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 15px;">
+                        <div>
+                            <span style="font-weight: bold; color: #ed8936;">▸ Дефицит калорий: 15-20%</span>
+                            <ul style="margin-top: 10px; list-style: none;">
+                                <li style="margin-bottom: 5px;">✓ Белок: 2.2г / кг веса</li>
+                                <li style="margin-bottom: 5px;">✓ Жиры: 0.8г / кг веса</li>
+                                <li style="margin-bottom: 5px;">✓ Углеводы: 2-3г / кг веса</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <span style="font-weight: bold; color: #ed8936;">▸ Режим</span>
+                            <ul style="margin-top: 10px; list-style: none;">
+                                <li style="margin-bottom: 5px;">✓ 5-6 приемов пищи</li>
+                                <li style="margin-bottom: 5px;">✓ Без углеводов за 4ч до сна</li>
+                                <li style="margin-bottom: 5px;">✓ 3л воды в день</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showWeightLossProgram() {
+            return `
+                <div style="background: linear-gradient(135deg, #48bb7820, #38a16920); border-radius: 24px; padding: 25px; margin-bottom: 20px;">
+                    <h4 style="color: #38a169; margin-bottom: 15px; font-size: 22px;">⚡ ПРОГРАММА ПОХУДЕНИЯ</h4>
+                    <p style="margin-bottom: 20px;">Максимальное жиросжигание, адаптация для новичков</p>
+                    
+                    <div class="workout-day" style="border-left-color: #48bb78; background: rgba(72,187,120,0.05);">
+                        <div style="font-weight:bold; margin-bottom:10px;">🏃‍♂️ ПОНЕДЕЛЬНИК/СРЕДА/ПЯТНИЦА</div>
+                        <div class="exercise-item"><input type="checkbox"> Быстрая ходьба - 40-50 мин (пульс 110-120)</div>
+                        <div class="exercise-item"><input type="checkbox"> Круговая тренировка - 3 круга</div>
+                        <div class="exercise-item" style="margin-left: 20px;"><input type="checkbox"> Приседания - 20 раз</div>
+                        <div class="exercise-item" style="margin-left: 20px;"><input type="checkbox"> Отжимания - 15 раз</div>
+                        <div class="exercise-item" style="margin-left: 20px;"><input type="checkbox"> Выпады - 15 на ногу</div>
+                        <div class="exercise-item" style="margin-left: 20px;"><input type="checkbox"> Тяга гантели - 15 на руку</div>
+                        <div class="exercise-item" style="margin-left: 20px;"><input type="checkbox"> Планка - 45 сек</div>
+                    </div>
+                    
+                    <div class="workout-day" style="border-left-color: #48bb78;">
+                        <div style="font-weight:bold; margin-bottom:10px;">💃 ВТОРНИК/ЧЕТВЕРГ</div>
+                        <div class="exercise-item"><input type="checkbox"> Танцевальное кардио / Зумба - 45 мин</div>
+                        <div class="exercise-item"><input type="checkbox"> Пилатес/Растяжка - 30 мин</div>
+                        <div class="exercise-item"><input type="checkbox"> Пресс - 4 подхода по 20</div>
+                    </div>
+                    
+                    <div class="workout-day" style="border-left-color: #48bb78;">
+                        <div style="font-weight:bold; margin-bottom:10px;">🎉 ВЫХОДНЫЕ</div>
+                        <div class="exercise-item"><input type="checkbox"> Активный отдых: прогулка 10 000 шагов</div>
+                        <div class="exercise-item"><input type="checkbox"> Йога / Стретчинг - 30 мин</div>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #48bb7820, #38a16920); border-radius: 24px; padding: 25px;">
+                    <h4 style="color: #38a169; margin-bottom: 15px;">🥗 ПИТАНИЕ ДЛЯ ПОХУДЕНИЯ</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 15px;">
+                        <div>
+                            <span style="font-weight: bold; color: #38a169;">▸ Дефицит: 20-25%</span>
+                            <ul style="margin-top: 10px; list-style: none;">
+                                <li style="margin-bottom: 5px;">✓ Белок: 1.8г / кг веса</li>
+                                <li style="margin-bottom: 5px;">✓ Жиры: 0.7г / кг веса</li>
+                                <li style="margin-bottom: 5px;">✓ Углеводы: 2г / кг веса</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <span style="font-weight: bold; color: #38a169;">▸ Советы</span>
+                            <ul style="margin-top: 10px; list-style: none;">
+                                <li style="margin-bottom: 5px;">✓ Убери сахар и фастфуд</li>
+                                <li style="margin-bottom: 5px;">✓ Ешь больше овощей</li>
+                                <li style="margin-bottom: 5px;">✓ Не голодай</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showStrengthProgram(type) {
+            const container = document.getElementById('workoutPlanContainer');
+            
+            const config = {
+                bench: {
+                    title: 'Жим лежа',
+                    emoji: '🔥',
+                    color: '#9f7aea',
+                    unit: 'кг',
+                    min: 30,
+                    max: 250,
+                    placeholder: 'Сколько жмешь на 1 раз?',
+                    multiplier: 1.4,
+                    exercises: ['Жим лежа', 'Жим гантелей', 'Жим узким хватом', 'Французский жим', 'Разводка']
+                },
+                squat: {
+                    title: 'Приседания',
+                    emoji: '🦵',
+                    color: '#48bb78',
+                    unit: 'кг',
+                    min: 40,
+                    max: 300,
+                    placeholder: 'Сколько приседаешь на 1 раз?',
+                    multiplier: 1.45,
+                    exercises: ['Приседания со штангой', 'Фронтальные приседания', 'Жим ногами', 'Выпады', 'Разгибание ног']
+                },
+                biceps: {
+                    title: 'Подъем на бицепс',
+                    emoji: '💪',
+                    color: '#fbbf24',
+                    unit: 'кг',
+                    min: 15,
+                    max: 80,
+                    placeholder: 'Сколько поднимаешь на бицепс?',
+                    multiplier: 1.5,
+                    exercises: ['Подъем штанги на бицепс', 'Подъем гантелей сидя', 'Молотки', 'На скамье Скотта', 'Концентрированный подъем']
+                }
+            };
+
+            const ex = config[type];
+
+            container.innerHTML = `
+                <div style="animation: fadeInUp 0.5s ease;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+                        <div>
+                            <h3 style="color: ${ex.color}; font-size: 28px; margin-bottom: 5px;">
+                                ${ex.emoji} ${ex.title}
+                            </h3>
+                            <p style="color: #718096;">Годовая программа увеличения силы</p>
+                        </div>
+                        <span style="background: ${ex.color}20; color: ${ex.color}; padding: 10px 20px; border-radius: 40px; font-weight: bold;">
+                            📅 12 месяцев
+                        </span>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #f7fafc, #edf2f7); border-radius: 24px; padding: 25px; margin-bottom: 30px;">
+                        <div style="display: flex; gap: 15px; align-items: flex-end;">
+                            <div style="flex: 1;">
+                                <label style="display: block; color: #2d3748; font-weight: 600; margin-bottom: 8px;">
+                                    🎯 Твой текущий максимум (1ПМ)
+                                </label>
+                                <input type="number" id="${type}Max" 
+                                       style="width: 100%; padding: 18px; font-size: 20px; border: 3px solid #e2e8f0; border-radius: 16px; background: white;"
+                                       placeholder="${ex.placeholder}" 
+                                       min="${ex.min}" max="${ex.max}" step="2.5">
+                            </div>
+                            <button id="calc${type}" 
+                                    style="background: ${ex.color}; color: white; border: none; padding: 18px 35px; border-radius: 16px; font-weight: bold; font-size: 18px; cursor: pointer; white-space: nowrap;">
+                                ${ex.emoji} Рассчитать
+                            </button>
+                            <button id="reset${type}" 
+                                    style="background: #e2e8f0; border: none; padding: 18px 25px; border-radius: 16px; font-weight: bold; cursor: pointer;">
+                                ↺
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="${type}Result" style="display: none;"></div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const input = document.getElementById(`${type}Max`);
+                const calcBtn = document.getElementById(`calc${type}`);
+                const resetBtn = document.getElementById(`reset${type}`);
+                const resultDiv = document.getElementById(`${type}Result`);
+
+                if (calcBtn) {
+                    calcBtn.onclick = () => {
+                        const max = parseFloat(input.value);
+                        if (max && max >= ex.min && max <= ex.max) {
+                            calculateStrengthProgram(type, max, ex, resultDiv);
+                        } else {
+                            alert(`❌ Введи вес от ${ex.min} до ${ex.max} ${ex.unit}`);
+                        }
+                    };
+                }
+
+                if (resetBtn) {
+                    resetBtn.onclick = () => {
+                        resultDiv.style.display = 'none';
+                        input.value = '';
+                        input.focus();
+                    };
+                }
+
+                if (input) {
+                    input.onkeypress = (e) => {
+                        if (e.key === 'Enter') {
+                            const max = parseFloat(input.value);
+                            if (max && max >= ex.min && max <= ex.max) {
+                                calculateStrengthProgram(type, max, ex, resultDiv);
+                            }
+                        }
+                    };
+                }
+            }, 100);
+        }
+
+        function calculateStrengthProgram(type, oneRepMax, config, resultDiv) {
+            const targets = {
+                month3: Math.round(oneRepMax * 1.1 * 10) / 10,
+                month6: Math.round(oneRepMax * 1.2 * 10) / 10,
+                month9: Math.round(oneRepMax * 1.3 * 10) / 10,
+                month12: Math.round(oneRepMax * config.multiplier * 10) / 10
+            };
+
+            resultDiv.style.display = 'block';
+            
+            resultDiv.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 30px;">
+                    <div style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); padding: 20px; border-radius: 20px; text-align: center; border: 2px solid ${config.color}20;">
+                        <span style="color: ${config.color}; font-weight: bold; font-size: 14px;">3 МЕСЯЦА</span>
+                        <div style="font-size: 32px; font-weight: 800; color: #2d3748; margin: 10px 0;">
+                            ${targets.month3} <span style="font-size: 16px;">${config.unit}</span>
+                        </div>
+                        <span style="background: #48bb78; color: white; padding: 5px 15px; border-radius: 30px; font-size: 14px; font-weight: bold;">
+                            +${Math.round((targets.month3 - oneRepMax) * 10) / 10} ${config.unit}
+                        </span>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); padding: 20px; border-radius: 20px; text-align: center; border: 2px solid ${config.color}40;">
+                        <span style="color: ${config.color}; font-weight: bold; font-size: 14px;">6 МЕСЯЦЕВ</span>
+                        <div style="font-size: 32px; font-weight: 800; color: #2d3748; margin: 10px 0;">
+                            ${targets.month6} <span style="font-size: 16px;">${config.unit}</span>
+                        </div>
+                        <span style="background: #48bb78; color: white; padding: 5px 15px; border-radius: 30px; font-size: 14px; font-weight: bold;">
+                            +${Math.round((targets.month6 - oneRepMax) * 10) / 10} ${config.unit}
+                        </span>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #faf5ff, #f3e8ff); padding: 20px; border-radius: 20px; text-align: center; border: 2px solid ${config.color}60;">
+                        <span style="color: ${config.color}; font-weight: bold; font-size: 14px;">9 МЕСЯЦЕВ</span>
+                        <div style="font-size: 32px; font-weight: 800; color: #2d3748; margin: 10px 0;">
+                            ${targets.month9} <span style="font-size: 16px;">${config.unit}</span>
+                        </div>
+                        <span style="background: #48bb78; color: white; padding: 5px 15px; border-radius: 30px; font-size: 14px; font-weight: bold;">
+                            +${Math.round((targets.month9 - oneRepMax) * 10) / 10} ${config.unit}
+                        </span>
+                    </div>
+                    <div style="background: linear-gradient(135deg, ${config.color}20, ${config.color}10); padding: 20px; border-radius: 20px; text-align: center; border: 2px solid ${config.color};">
+                        <span style="color: ${config.color}; font-weight: bold; font-size: 14px;">12 МЕСЯЦЕВ</span>
+                        <div style="font-size: 36px; font-weight: 800; color: #2d3748; margin: 10px 0;">
+                            ${targets.month12} <span style="font-size: 16px;">${config.unit}</span>
+                        </div>
+                        <span style="background: #48bb78; color: white; padding: 5px 15px; border-radius: 30px; font-size: 14px; font-weight: bold;">
+                            +${Math.round((targets.month12 - oneRepMax) * 10) / 10} ${config.unit}
+                        </span>
+                    </div>
+                </div>
+
+                <div style="background: #f7fafc; border-radius: 24px; padding: 25px; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <span style="background: ${config.color}; color: white; padding: 8px 20px; border-radius: 40px; font-weight: bold;">ФАЗА 1</span>
+                        <span style="font-weight: bold; color: #2d3748;">Базовый цикл · 1-3 месяц</span>
+                    </div>
+                    <div style="display: grid; gap: 15px;">
+                        <div class="workout-day" style="border-left-color: ${config.color}; margin-bottom: 0;">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 1-4: Адаптация</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 5x5 (${Math.round(oneRepMax * 0.7)} ${config.unit})</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[1]} - 3x10</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[4]} - 3x15</div>
+                        </div>
+                        <div class="workout-day" style="border-left-color: ${config.color}; margin-bottom: 0;">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 5-8: Гипертрофия</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 4x8 (${Math.round(oneRepMax * 0.75)} ${config.unit})</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[2]} - 4x6</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[3]} - 3x10</div>
+                        </div>
+                        <div class="workout-day" style="border-left-color: ${config.color}; margin-bottom: 0;">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 9-12: Сила</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 5x3 (${Math.round(oneRepMax * 0.85)} ${config.unit})</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[2]} - 4x4</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[1]} - 3x8</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f7fafc; border-radius: 24px; padding: 25px; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <span style="background: ${config.color}; color: white; padding: 8px 20px; border-radius: 40px; font-weight: bold;">ФАЗА 2</span>
+                        <span style="font-weight: bold; color: #2d3748;">Прогрессия · 4-6 месяц</span>
+                    </div>
+                    <div style="display: grid; gap: 15px;">
+                        <div class="workout-day" style="border-left-color: ${config.color};">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 13-16: Новая база</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 5x5 (${Math.round(targets.month3 * 0.7)} ${config.unit})</div>
+                        </div>
+                        <div class="workout-day" style="border-left-color: ${config.color};">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 17-20: Интенсификация</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 4x8 (${Math.round(targets.month3 * 0.75)} ${config.unit})</div>
+                        </div>
+                        <div class="workout-day" style="border-left-color: ${config.color};">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 21-24: Пик силы</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 5x3 (${Math.round(targets.month3 * 0.85)} ${config.unit})</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #f7fafc; border-radius: 24px; padding: 25px; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <span style="background: ${config.color}; color: white; padding: 8px 20px; border-radius: 40px; font-weight: bold;">ФАЗА 3</span>
+                        <span style="font-weight: bold; color: #2d3748;">Продвинутый уровень · 7-9 месяц</span>
+                    </div>
+                    <div style="display: grid; gap: 15px;">
+                        <div class="workout-day" style="border-left-color: ${config.color};">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 25-28: Адаптация</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 5x5 (${Math.round(targets.month6 * 0.7)} ${config.unit})</div>
+                        </div>
+                        <div class="workout-day" style="border-left-color: ${config.color};">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 29-32: Объем</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 4x8 (${Math.round(targets.month6 * 0.75)} ${config.unit})</div>
+                        </div>
+                        <div class="workout-day" style="border-left-color: ${config.color};">
+                            <div style="font-weight:bold; margin-bottom:10px;">Неделя 33-36: Максимальная сила</div>
+                            <div class="exercise-item"><input type="checkbox"> ${config.exercises[0]} - 5x3 (${Math.round(targets.month6 * 0.85)} ${config.unit})</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, ${config.color}, ${config.color}dd); border-radius: 24px; padding: 25px; color: white; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <span style="background: rgba(255,255,255,0.2); color: white; padding: 8px 20px; border-radius: 40px; font-weight: bold; backdrop-filter: blur(10px);">🏆 ФАЗА 4</span>
+                        <span style="font-weight: bold;">Элита · 10-12 месяц</span>
+                    </div>
+                    <div style="display: grid; gap: 15px;">
+                        <div class="workout-day" style="background: rgba(255,255,255,0.1); border-left-color: white; border: 1px solid rgba(255,255,255,0.2); border-left-width: 8px;">
+                            <div style="font-weight:bold; margin-bottom:10px; color: white;">Неделя 37-40: База элиты</div>
+                            <div class="exercise-item" style="color: white;"><input type="checkbox"> ${config.exercises[0]} - 5x5 (${Math.round(targets.month9 * 0.7)} ${config.unit})</div>
+                        </div>
+                        <div class="workout-day" style="background: rgba(255,255,255,0.1); border-left-color: white; border: 1px solid rgba(255,255,255,0.2); border-left-width: 8px;">
+                            <div style="font-weight:bold; margin-bottom:10px; color: white;">Неделя 41-44: Работа на объем</div>
+                            <div class="exercise-item" style="color: white;"><input type="checkbox"> ${config.exercises[0]} - 4x8 (${Math.round(targets.month9 * 0.75)} ${config.unit})</div>
+                        </div>
+                        <div class="workout-day" style="background: rgba(255,255,255,0.1); border-left-color: white; border: 1px solid rgba(255,255,255,0.2); border-left-width: 8px;">
+                            <div style="font-weight:bold; margin-bottom:10px; color: white;">Неделя 45-48: Пиковая сила</div>
+                            <div class="exercise-item" style="color: white;"><input type="checkbox"> ${config.exercises[0]} - 5x3 (${Math.round(targets.month9 * 0.85)} ${config.unit})</div>
+                        </div>
+                        <div class="workout-day" style="background: rgba(255,255,255,0.15); border-left-color: #fbbf24; border-left-width: 8px; border: 1px solid rgba(255,255,255,0.3);">
+                            <div style="font-weight:bold; margin-bottom:10px; color: white; font-size: 18px;">🔥 НЕДЕЛЯ 49-52: НОВЫЙ РЕКОРД</div>
+                            <div class="exercise-item" style="color: white; font-size: 20px; font-weight: bold;">
+                                <input type="checkbox"> ⚡ ПРОХОДКА 1ПМ - ЦЕЛЬ ${targets.month12} ${config.unit} ⚡
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #ebf8ff; border-radius: 20px; padding: 20px; margin-top: 25px; border-left: 6px solid ${config.color};">
+                    <h4 style="color: #2b6cb0; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        💡 Рекомендации для ${config.title}
+                    </h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">✓ Тренируй 2 раза в неделю</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">✓ Разгрузка каждые 4 недели (60%)</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">✓ Следи за техникой выполнения</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">✓ Сон 8+ часов для восстановления</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">✓ Ешь достаточно белка</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">✓ Веди дневник тренировок</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ РАЗДЕЛ 3. ПИТАНИЕ ============
+        function loadNutritionContent() {
+            nutritionSection.innerHTML = `
+                <h2 style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                    🍎 План питания
+                    <span style="font-size: 14px; background: #edf2f7; padding: 6px 14px; border-radius: 30px; color: #4a5568;">восстановление</span>
+                </h2>
+
+                <div style="background: linear-gradient(135deg, #ebf8ff, #bee3f8); border-radius: 24px; padding: 25px; margin-bottom: 25px;">
+                    <h3 style="color: #2b6cb0; margin-bottom: 15px;">🤔 Выбери режим питания:</h3>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button id="dietProtein" class="diet-btn" 
+                                style="flex: 1; padding: 14px; border: 2px solid #e2e8f0; background: white; border-radius: 16px; font-weight: 600; cursor: pointer;">
+                            🥩 Белковый
+                        </button>
+                        <button id="dietCarb" class="diet-btn" 
+                                style="flex: 1; padding: 14px; border: 2px solid #e2e8f0; background: white; border-radius: 16px; font-weight: 600; cursor: pointer;">
+                            🍚 Углеводный
+                        </button>
+                        <button id="dietBalanced" class="diet-btn" 
+                                style="flex: 1; padding: 14px; border: 2px solid #48bb78; background: #48bb78; color: white; border-radius: 16px; font-weight: 600; cursor: pointer;">
+                            ⚖️ Сбалансированный
+                        </button>
+                    </div>
+                </div>
+
+                <div id="mealPlan"></div>
+            `;
+
+            showBalancedDiet();
+
+            const btnProtein = document.getElementById('dietProtein');
+            const btnCarb = document.getElementById('dietCarb');
+            const btnBalanced = document.getElementById('dietBalanced');
+
+            if (btnProtein) {
+                btnProtein.onclick = function() {
+                    btnProtein.style.background = '#48bb78';
+                    btnProtein.style.color = 'white';
+                    btnProtein.style.borderColor = '#48bb78';
+                    btnCarb.style.background = 'white';
+                    btnCarb.style.color = '#2d3748';
+                    btnCarb.style.borderColor = '#e2e8f0';
+                    btnBalanced.style.background = 'white';
+                    btnBalanced.style.color = '#2d3748';
+                    btnBalanced.style.borderColor = '#e2e8f0';
+                    showHighProteinDiet();
+                };
+            }
+
+            if (btnCarb) {
+                btnCarb.onclick = function() {
+                    btnCarb.style.background = '#48bb78';
+                    btnCarb.style.color = 'white';
+                    btnCarb.style.borderColor = '#48bb78';
+                    btnProtein.style.background = 'white';
+                    btnProtein.style.color = '#2d3748';
+                    btnProtein.style.borderColor = '#e2e8f0';
+                    btnBalanced.style.background = 'white';
+                    btnBalanced.style.color = '#2d3748';
+                    btnBalanced.style.borderColor = '#e2e8f0';
+                    showHighCarbDiet();
+                };
+            }
+
+            if (btnBalanced) {
+                btnBalanced.onclick = function() {
+                    btnBalanced.style.background = '#48bb78';
+                    btnBalanced.style.color = 'white';
+                    btnBalanced.style.borderColor = '#48bb78';
+                    btnProtein.style.background = 'white';
+                    btnProtein.style.color = '#2d3748';
+                    btnProtein.style.borderColor = '#e2e8f0';
+                    btnCarb.style.background = 'white';
+                    btnCarb.style.color = '#2d3748';
+                    btnCarb.style.borderColor = '#e2e8f0';
+                    showBalancedDiet();
+                };
+            }
+        }
+
+        function showBalancedDiet() {
+            const mealPlan = document.getElementById('mealPlan');
+            if (!mealPlan) return;
+            
+            mealPlan.innerHTML = `
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🥣 07:30 - Завтрак</div>
+                    <div class="exercise-item"><input type="checkbox"> Овсянка на молоке - 60г</div>
+                    <div class="exercise-item"><input type="checkbox"> Яйца вареные - 3 шт</div>
+                    <div class="exercise-item"><input type="checkbox"> Банан - 1 шт</div>
+                    <div class="exercise-item"><input type="checkbox"> Орехи грецкие - 20г</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🥗 12:30 - Обед</div>
+                    <div class="exercise-item"><input type="checkbox"> Гречка отварная - 120г</div>
+                    <div class="exercise-item"><input type="checkbox"> Куриное филе - 180г</div>
+                    <div class="exercise-item"><input type="checkbox"> Овощной салат - 200г</div>
+                    <div class="exercise-item"><input type="checkbox"> Хлеб цельнозерновой - 1 кусок</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🥛 16:30 - Полдник</div>
+                    <div class="exercise-item"><input type="checkbox"> Творог 5% - 200г</div>
+                    <div class="exercise-item"><input type="checkbox"> Мед - 20г</div>
+                    <div class="exercise-item"><input type="checkbox"> Яблоко - 1 шт</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🐟 20:00 - Ужин</div>
+                    <div class="exercise-item"><input type="checkbox"> Горбуша/Минтай - 200г</div>
+                    <div class="exercise-item"><input type="checkbox"> Рис бурый - 80г</div>
+                    <div class="exercise-item"><input type="checkbox"> Спаржевая фасоль - 150г</div>
+                </div>
+            `;
+        }
+
+        function showHighProteinDiet() {
+            const mealPlan = document.getElementById('mealPlan');
+            if (!mealPlan) return;
+            
+            mealPlan.innerHTML = `
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🥚 07:30 - Завтрак</div>
+                    <div class="exercise-item"><input type="checkbox"> Омлет из 4 яиц - 200г</div>
+                    <div class="exercise-item"><input type="checkbox"> Сыр - 50г</div>
+                    <div class="exercise-item"><input type="checkbox"> Овсянка - 40г</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🐔 12:30 - Обед</div>
+                    <div class="exercise-item"><input type="checkbox"> Куриная грудка - 250г</div>
+                    <div class="exercise-item"><input type="checkbox"> Гречка - 80г</div>
+                    <div class="exercise-item"><input type="checkbox"> Овощи - 150г</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🥛 16:30 - Полдник</div>
+                    <div class="exercise-item"><input type="checkbox"> Творог 0% - 250г</div>
+                    <div class="exercise-item"><input type="checkbox"> Протеин - 1 порция</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🐟 20:00 - Ужин</div>
+                    <div class="exercise-item"><input type="checkbox"> Тунец - 200г</div>
+                    <div class="exercise-item"><input type="checkbox"> Брокколи - 200г</div>
+                </div>
+            `;
+        }
+
+        function showHighCarbDiet() {
+            const mealPlan = document.getElementById('mealPlan');
+            if (!mealPlan) return;
+            
+            mealPlan.innerHTML = `
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🥣 07:30 - Завтрак</div>
+                    <div class="exercise-item"><input type="checkbox"> Овсянка - 80г</div>
+                    <div class="exercise-item"><input type="checkbox"> Банан - 2 шт</div>
+                    <div class="exercise-item"><input type="checkbox"> Мед - 30г</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🍝 12:30 - Обед</div>
+                    <div class="exercise-item"><input type="checkbox"> Макароны - 150г</div>
+                    <div class="exercise-item"><input type="checkbox"> Говядина - 150г</div>
+                    <div class="exercise-item"><input type="checkbox"> Соус - 60г</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🍌 16:30 - Полдник</div>
+                    <div class="exercise-item"><input type="checkbox"> Рис - 100г</div>
+                    <div class="exercise-item"><input type="checkbox"> Индейка - 120г</div>
+                    <div class="exercise-item"><input type="checkbox"> Фрукты - 200г</div>
+                </div>
+                <div class="card">
+                    <div style="font-weight: bold; margin-bottom: 15px; font-size: 18px;">🍠 20:00 - Ужин</div>
+                    <div class="exercise-item"><input type="checkbox"> Картофель - 200г</div>
+                    <div class="exercise-item"><input type="checkbox"> Рыба - 150г</div>
+                    <div class="exercise-item"><input type="checkbox"> Овощи - 150г</div>
+                </div>
+            `;
+        }
+
+        // ============ ИНИЦИАЛИЗАЦИЯ ============
+        loadTodoContent();
+        initRatingSystem();
+        initTheme();
+    </script>
+</body>
+</html>
